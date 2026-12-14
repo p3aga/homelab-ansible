@@ -1,0 +1,6 @@
+---
+- name: Config homelab server
+  hosts: all
+  roles:
+    - base
+    - tailscale

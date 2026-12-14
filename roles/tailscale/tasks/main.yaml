@@ -1,0 +1,16 @@
+---
+- name: Copy tailscale repo file
+  ansible.builtin.copy:
+    src: tailscale.repo
+    dest: /etc/yum.repos.d/tailscale.repo
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+
+- name: Install tailscale
+  ansible.builtin.dnf:
+    name: tailscale
+    state: latest
+    update_cache: true
+  become: true

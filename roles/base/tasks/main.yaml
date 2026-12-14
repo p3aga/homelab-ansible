@@ -1,0 +1,29 @@
+---
+- name: Upgrade all packages
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+  become: true
+
+- name: Install base packages
+  ansible.builtin.dnf:
+    name:
+      - vim
+      - podman
+  become: true
+
+- name: Install cockpit packages
+  ansible.builtin.dnf:
+    name:
+      - cockpit
+      - cockpit-podman
+  notify: Start cockpit service
+  become: true
+
+- name: Create base user
+  ansible.builtin.user:
+    name: henrick
+    password: '$6$7sX697RBFMY1qjgF$1KthE1ZpI6XoyaSXjRqXkyxCSltSBMU6c2aVcE6yb7/r3rLlZPTJ0/zKAClIty2ZwMsq.9yC/tGbbXd1nRN6Q.'
+    shell: /bin/bash
+    groups: wheel
+  become: true
