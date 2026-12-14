@@ -11,6 +11,6 @@
 - name: Install tailscale
   ansible.builtin.dnf:
     name: tailscale
-    state: latest
+    state: present
     update_cache: true
   become: true

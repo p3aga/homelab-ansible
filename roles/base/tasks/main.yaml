@@ -2,7 +2,7 @@
 - name: Upgrade all packages
   ansible.builtin.dnf:
     name: "*"
-    state: latest
+    state: present
   become: true
 
 - name: Install base packages
